@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #fff;
+  --color-fondo: #f4f5f3;
+  --color-capa: #ffffff;
+  --color-capa-2: #e9ece8;
+  --color-tinta: #18211d;
+  --color-tenue: #56625c;
+  --color-linea: #dce0db;
+  --color-borde: #89958e;
+  --color-acento: #0c6350;
+  --color-acento-2: #094c3e;
+  --color-peligro: #a72c20;
+  --color-peligro-suave: #fbe9e6;
+
+  --color-gris: #e6e9e5;
+  --color-gris-t: #424d47;
+  --color-azul: #dce9f7;
+  --color-azul-t: #1c4a78;
+  --color-ambar: #fae8c8;
+  --color-ambar-t: #744606;
+  --color-verde: #d5eedd;
+  --color-verde-t: #17542f;
+
+  --font-sans: var(--fuente-texto), system-ui, sans-serif;
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+@layer base {
+  html { color: var(--color-tinta); background: var(--color-fondo); color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { font-size: 14px; line-height: 1.5; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.55; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 700; line-height: 1.2; }
+  :focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+}
+
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-borde);
+  background: var(--color-capa);
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover:not(:disabled) { background: var(--color-capa-2); }
+  @media (pointer: coarse) { min-height: 44px; }
+}
+@utility boton-principal {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: #fff;
+  &:hover:not(:disabled) { background: var(--color-acento-2); border-color: var(--color-acento-2); }
+}
+@utility boton-peligro {
+  background: var(--color-peligro);
+  border-color: var(--color-peligro);
+  color: #fff;
+  &:hover:not(:disabled) { background: #861f15; }
+}
+@utility boton-icono {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-tenue);
+  &:hover { background: var(--color-capa-2); color: var(--color-tinta); }
+  @media (pointer: coarse) { width: 44px; height: 44px; }
+}
+@utility caja {
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-lg);
+  background: var(--color-capa);
+}
+@utility campo {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-md);
+  background: var(--color-capa);
+  padding: 7px 10px;
+  &[aria-invalid="true"] { border-color: var(--color-peligro); box-shadow: 0 0 0 1px var(--color-peligro); }
+  @media (pointer: coarse) { font-size: 16px; min-height: 44px; }
+}
+
+dialog.cajon {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(560px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  background: var(--color-capa);
+  color: var(--color-tinta);
+  &::backdrop { background: rgb(24 33 29 / 0.45); }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 180ms ease-out;
+    @starting-style { translate: 24px 0; }
+  }
+}
+html:has(dialog[open]) { overflow: hidden; }

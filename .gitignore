@@ -1,0 +1,19 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Lo borrado desde el panel
+.papelera/
+
+# Los archivos pesados de cada vídeo se quedan en el ordenador: GitHub no admite archivos de más de 100 MB.
+videos/*/imagenes/
+videos/*/audio/
+videos/*/clips/
+videos/*/final/

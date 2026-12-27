@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "panel",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["panel/scripts/arrancar.mjs", "--sin-navegador"],
+      "port": 5200,
+      "url": "http://127.0.0.1:5200"
+    }
+  ]
+}
